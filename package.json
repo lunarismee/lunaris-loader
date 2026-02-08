@@ -1,0 +1,52 @@
+{
+  "name": "lunaris-loader",
+  "version": "1.0.0",
+  "description": "Lunaris Software Loader with Auto-Update",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64",
+    "publish": "electron-builder --win --x64 --publish always"
+  },
+  "keywords": ["electron", "loader", "auto-update"],
+  "author": "Lunaris Software",
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.lunaris.loader",
+    "productName": "Lunaris Loader",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "lunarissoftware-setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lunaris Loader"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "your-github-username",
+      "repo": "lunaris-loader",
+      "private": false
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

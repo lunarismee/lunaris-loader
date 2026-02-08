@@ -1,0 +1,5 @@
+# File này cho phép test auto-update trong môi trường development
+# Đặt ở thư mục gốc của project
+
+provider: generic
+url: http://localhost:8080/updates/

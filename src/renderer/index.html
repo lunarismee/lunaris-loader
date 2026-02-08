@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunaris Loader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Custom Title Bar -->
+    <div class="titlebar">
+        <div class="titlebar-drag">
+            <div class="titlebar-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Lunaris Loader</span>
+            </div>
+        </div>
+        <div class="titlebar-controls">
+            <button class="titlebar-button" id="minimize-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect y="5" width="12" height="2" fill="currentColor"/>
+                </svg>
+            </button>
+            <button class="titlebar-button" id="maximize-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+            </button>
+            <button class="titlebar-button close" id="close-btn">
+                <svg width="12" height="12" viewBox="0 0 12 12">
+                    <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" stroke="url(#gradient)" stroke-width="3"/>
+                        <path d="M30 15v15l10 5" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="60" y2="60">
+                                <stop offset="0%" stop-color="#667eea"/>
+                                <stop offset="100%" stop-color="#764ba2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+            <h1>Lunaris Software</h1>
+            <p class="subtitle">Chuyên nghiệp • Hiện đại • Tối ưu</p>
+            <div class="version-badge" id="version-badge">v1.0.0</div>
+        </div>
+
+        <div class="content">
+            <!-- Status Card -->
+            <div class="card" id="status-card">
+                <div class="card-header">
+                    <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Trạng thái</h3>
+                </div>
+                <div class="status-message" id="status-message">
+                    <div class="spinner"></div>
+                    <span>Sẵn sàng kiểm tra cập nhật...</span>
+                </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="card hidden" id="progress-card">
+                <div class="progress-info">
+                    <div class="progress-text">
+                        <span id="progress-label">Đang tải xuống...</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-details" id="progress-details">
+                        <span>0 MB / 0 MB</span>
+                        <span id="download-speed">0 MB/s</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Update Info Card -->
+            <div class="card hidden" id="update-info-card">
+                <div class="update-info">
+                    <div class="update-badge">Bản cập nhật mới</div>
+                    <h3 id="new-version">Version 2.0.0</h3>
+                    <p class="update-description">
+                        Phiên bản mới với nhiều cải tiến và tính năng được tối ưu hóa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn btn-primary" id="check-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0z" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 4v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Kiểm tra cập nhật
+                </button>
+                <button class="btn btn-success hidden" id="download-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 2v8m0 0l3-3m-3 3L5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Tải xuống
+                </button>
+                <button class="btn btn-warning hidden" id="install-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="3" y="3" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M6 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Cài đặt ngay
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Lunaris Software. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
